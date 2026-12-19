@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="./tavu-icon.png" />
+  <meta name="theme-color" content="#f5f2ea" />
+  <script>
+    try {
+      const theme = localStorage.getItem("tavu.theme");
+      document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    } catch { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <title>Tavu — Parallel Book Creator</title>
+  <script type="module" crossorigin src="./assets/main-CognFQq5.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/theme-Dyy3ByEV.js">
+  <link rel="stylesheet" crossorigin href="./assets/theme-qj8zSFrT.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <a class="brand" href="./" aria-label="Tavu home">
+        <img class="mark" src="./tavu-icon.png" alt="" width="42" height="42" />
+        <span class="brand-labels"><span>Tavu</span><span class="header-note">Parallel Book Creator</span></span>
+      </a>
+    </div>
+    <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </header>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="settings-head"><h2 id="settings-title">EPUB appearance</h2><button id="settings-close" class="icon-button close-button" type="button" aria-label="Close settings">×</button></div>
+    <form id="settings-form">
+      <fieldset><legend>Paragraph length</legend><div class="choices">
+        <label><input type="radio" name="blocks" value="paragraphs" />Original paragraphs</label>
+        <label><input type="radio" name="blocks" value="short" />Short blocks</label>
+      </div></fieldset>
+      <fieldset><legend>Font size</legend><div class="choices">
+        <label><input type="radio" name="font" value="90" />Small</label>
+        <label><input type="radio" name="font" value="100" />Regular</label>
+        <label><input type="radio" name="font" value="115" />Large</label>
+        <label><input type="radio" name="font" value="130" />Extra large</label>
+      </div></fieldset>
+      <fieldset><legend>Layout</legend><div class="choices">
+        <label><input type="radio" name="layout" value="columns" />Two columns</label>
+        <label><input type="radio" name="layout" value="sequential" />One after another</label>
+      </div></fieldset>
+      <fieldset><legend>Translation style</legend><div class="choices">
+        <label><input type="radio" name="translation" value="subtle" />Subtle</label>
+        <label><input type="radio" name="translation" value="equal" />Equal emphasis</label>
+      </div></fieldset>
+      <div class="settings-footer"><span>Applies to the next EPUB.</span><button id="settings-reset" class="text-button" type="button">Use defaults</button></div>
+    </form>
+  </dialog>
+  <main>
+    <section class="workbench" aria-label="Create a parallel book">
+      <div class="section-head"><div><h1>Choose your editions</h1></div><button id="sample" class="text-button" type="button">Try sample books</button></div>
+      <div class="files">
+        <label class="file-card" id="source-card">
+          <input type="file" id="source" accept=".epub,application/epub+zip" />
+          <span class="file-icon" aria-hidden="true"><span class="icon book-open-icon"></span></span>
+          <span class="file-title">Original</span>
+          <span class="file-name" id="source-name">Drop an EPUB or browse</span>
+          <span class="browse">Choose file</span>
+        </label>
+        <label class="file-card" id="target-card">
+          <input type="file" id="target" accept=".epub,application/epub+zip" />
+          <span class="file-icon second" aria-hidden="true"><span class="icon book-text-icon"></span></span>
+          <span class="file-title">Translation</span>
+          <span class="file-name" id="target-name">Drop an EPUB or browse</span>
+          <span class="browse">Choose file</span>
+        </label>
+      </div>
+      <div class="actions">
+        <div class="create-actions">
+          <button id="settings-open" class="icon-button" type="button" aria-label="EPUB settings" aria-haspopup="dialog" title="EPUB settings"><span class="icon settings-icon" aria-hidden="true"></span></button>
+          <button id="create" class="primary" type="button" disabled>Create book</button>
+        </div>
+      </div>
+      <div id="status" class="status" hidden aria-live="polite">
+        <div class="status-line"><strong id="stage">Preparing…</strong><button id="cancel" class="text-button" type="button">Cancel</button></div>
+        <progress id="progress" max="1"></progress>
+        <p id="detail"></p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section id="result" class="result" hidden>
+      <div class="section-head">
+        <h2>Read your book</h2>
+        <label class="reader-colors">
+          <span>Sentence colors</span>
+          <input id="reader-colors" type="checkbox" role="switch" checked />
+        </label>
+      </div>
+      <div class="reader-tools">
+        <button id="reader-prev" type="button" aria-label="Previous page">←</button>
+        <span id="reader-position" aria-live="polite">Opening book…</span>
+        <button id="reader-next" type="button" aria-label="Next page">→</button>
+      </div>
+      <div id="reader" aria-label="EPUB reader"></div>
+      <div class="reader-footer">
+        <p id="reader-help" class="reader-help">Matching sentences share a color.</p>
+        <button id="download" class="primary" type="button" hidden>Download EPUB</button>
+      </div>
+      <p id="reader-error" class="error" role="alert" hidden></p>
+    </section>
+    <footer><a class="back-link" href="./about/">About Tavu</a></footer>
+  </main>
+</body>
+</html>
